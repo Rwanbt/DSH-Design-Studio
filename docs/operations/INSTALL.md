@@ -14,7 +14,7 @@ and workspace. The plugin is **MIT** and has **zero runtime dependencies**.
 
 | Requirement | Minimum | Checked with |
 |---|---|---|
-| DeepSeek Harness | 0.2.x (`0.2.2-rc.3` used for the real verification) | `dsh --version` |
+| DeepSeek Harness | 0.2.x (`0.2.2-rc.5` used for the latest real verification, `0.2.2-rc.3` for the earlier one) | `dsh --version` |
 | Node.js | 22 | `node --version` |
 | OS | Linux x64 verified | Windows verified by CI (functionally), macOS **NOT_RUN** — périmètre certifié détaillé dans [PLATFORM-MATRIX-2026-11-18.md](PLATFORM-MATRIX-2026-11-18.md) |
 | AI provider | **none** | the editor never calls a model |
@@ -162,3 +162,24 @@ npm run test:dsh     # real DSH installation, disposable profile (needs the dsh 
 `npm run test:dsh` prints one line per step and an explicit `NOT_RUN` when the
 DSH installation, Playwright or a session is unavailable. A `NOT_RUN` is never
 reported as a success.
+
+## 7. Live verification on DSH 0.2.2-rc.5 (27 November 2026)
+
+The plugin installs and renders unchanged on the release after the one used for
+the earlier end-to-end run, so no client or Host code changed for it.
+
+- Installed into the real `desktop` profile with
+  `dsh plugin --profile desktop add link:D:/App/DSH-Design-Studio`
+  (`@rwanbt/dsh-design-studio 0.1.0-alpha.21`, profile `dsh.profile.bundles`
+  updated, activation applied by the running Host).
+- After one page reload the workbench tab is present in `conversation.view` and
+  its sidebar entry opens it: the registration the client half performs at boot
+  (`conversation.view`, `sidebar.panellist`, `main`) now reaches the live page.
+- `npm run check` on this revision: **613 tests, 611 pass, 2 skipped, 0 fail**.
+- `dsh.compatibility.dshReleases` now declares `0.2.2-rc.5` compatible.
+
+**NOT_RUN** for this revision: the Chromium + Firefox gate
+(`npm run test:browser`), the disposable-profile end-to-end script
+(`npm run test:dsh`), and any editing workflow inside the panel. The claim above
+covers installation and rendering only — the documented NO-GO verdict and the
+delivery-gate matrix are unchanged.
